@@ -124,7 +124,7 @@ extra_css = [
     "stylesheets/custom.css",
     "stylesheets/code-theme.css",
     "https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css",
-    "https://gcore.jsdelivr.net/npm/@fontsource/bitter@5/700.css",
+    "https://gcore.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400.css",
 ]
 
 extra_files = [

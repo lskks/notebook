@@ -116,12 +116,14 @@ body.is-homepage .md-grid {
 
 /* 提高特异性,避免被主题的 .md-typeset h1 颜色覆盖 */
 .md-typeset .hero-title {
-  font-family: "Bitter", Georgia, "Songti SC", serif;
-  font-size: 4rem;
-  font-weight: 700;
+  font-family: "Cormorant Garamond", Georgia, "Songti SC", serif;
+  /* 细字重衬线体,x-height 偏小,整体字号略放大补偿 */
+  font-weight: 400;
+  /* 响应式字号:随视口宽度在 2.2rem ~ 5rem 之间连续缩放 */
+  font-size: clamp(2.2rem, 5.5vw + 0.5rem, 5rem);
   margin: 0 0 1rem 0;
   color: #FFF8DC;
-  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.6);
   letter-spacing: 2px;
   animation: fadeInDown 1s ease-out;
 }
@@ -233,12 +235,8 @@ body.is-homepage .md-grid {
   }
 }
 
-/* 响应式设计 */
+/* 响应式设计:字号已由 clamp() 连续缩放,这里只微调副标题与最小高度 */
 @media screen and (max-width: 768px) {
-  .hero-title {
-    font-size: 2.6rem;
-  }
-
   .hero-subtitle {
     font-size: 1.2rem;
   }
@@ -249,10 +247,6 @@ body.is-homepage .md-grid {
 }
 
 @media screen and (max-width: 480px) {
-  .hero-title {
-    font-size: 2rem;
-  }
-
   .hero-subtitle {
     font-size: 1rem;
   }
