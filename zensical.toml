@@ -130,8 +130,7 @@ extra_css = [
     "stylesheets/extra.css",
     "stylesheets/custom.css",
     "stylesheets/code-theme.css",
-    "https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css",
-    "https://gcore.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css",
+    "https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css",
 ]
 
 extra_files = [
@@ -145,7 +144,7 @@ extra_files = [
 [project.theme]
 
 # change this to "classic" to use the traditional Material for MkDocs look.
-#variant = "classic"
+# variant = "classic"
 
 # Zensical allows you to override specific blocks, partials, or whole
 # templates as well as to define your own templates. To do this, uncomment

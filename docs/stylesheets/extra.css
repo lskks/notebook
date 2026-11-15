@@ -300,12 +300,12 @@ body.is-homepage .content-section {
 /* 加粗文本样式 - 醒目但不喧宾夺主 */
 :root,
 [data-md-color-scheme="default"] {
-  --md-strong-color: #375a7b;
+  --md-strong-color: #3468a8;
   font-size: 1.3em;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-strong-color: #a3c7e0;
+  --md-strong-color: #8ec8ee;
   font-size: 1.3em;
 }
 
@@ -551,17 +551,17 @@ img.error::before {
 }
 
 /* 自定义字体 */
-/* 引入霞鹜文楷屏幕阅读版 */
-@import url("https://cdn.jsdelivr.net/npm/cn-fontsource-lxgw-wen-kai-screen/font.css");
+/* 字体文件由 zensical.toml 的 extra_css 统一引入,这里不再使用 @import,
+   避免额外的串行请求和失效链接阻塞渲染 */
 
 :root {
-  /* 中英文统一使用屏幕阅读版，英文回退到系统无衬线字体 */
+  /* 中英文统一使用霞鹜文楷屏幕阅读版，英文回退到系统无衬线字体 */
   --md-text-font: "LXGW WenKai Screen", -apple-system, "Segoe UI", sans-serif;
 }
 
 /* 返回顶部按钮字体 */
 button.md-top {
-  font-family: "LXGW WenKai";
+  font-family: "LXGW WenKai Screen";
   font-size: 16px;
   font-weight: bold;
 }
