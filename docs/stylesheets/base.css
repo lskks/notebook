@@ -1,0 +1,111 @@
+/* ============================================================================
+   基础层：设计变量、字体与全局排版
+   所有页面共用，不包含具体组件样式。
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 字号基准                                                            */
+/* ------------------------------------------------------------------ */
+/* 全站字号整体放大到 1.3 倍。Material 自身会设置 html 字号，
+   这里用 :root 提高优先级以保证覆盖生效。 */
+:root {
+  font-size: 1.3em;
+}
+
+/* ------------------------------------------------------------------ */
+/* 字体族                                                              */
+/* ------------------------------------------------------------------ */
+/* 字体文件由 mkdocs.yml 的 extra_css 统一引入，不使用 @import，
+   避免额外的串行请求和失效链接阻塞渲染。 */
+:root {
+  /* 中文字体：霞鹜文楷屏幕阅读版 */
+  --md-cjk-font: "LXGW WenKai Screen";
+
+  /* 英文字体：PT Serif（衬线），由 extra_css 中的字体包提供。
+     注意这里不能写 serif 通用族，否则会抢在中文前面兜底汉字 */
+  --md-latin-font: "PT Serif", "Times New Roman", Georgia;
+
+  /* 浏览器按字符逐个回退：拉丁字母与数字用英文字体，
+     汉字及中文标点自动落到后面中文字体 */
+  --md-text-font: var(--md-latin-font), var(--md-cjk-font), -apple-system, "Segoe UI", serif, sans-serif;
+
+  /* 代码字体 JetBrains Mono，由 extra_css 中的字体包提供 */
+  --md-code-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 正文：应用自定义字体并放宽行距，减少大字号下的拥挤感 */
+.md-typeset {
+  font-family: var(--md-text-font-family);
+  line-height: 1.8;
+}
+
+/* 标题 */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: var(--md-text-font-family);
+  /* PT Serif 只有 400/700 两档，直接用 700 避免浏览器合成粗体 */
+  font-weight: 700;
+}
+
+/* 页眉与导航 */
+.md-header,
+.md-tabs,
+.md-nav {
+  font-family: var(--md-text-font-family);
+}
+
+/* ------------------------------------------------------------------ */
+/* 暗色模式：加深底色、提亮正文，避免整页灰蒙蒙                         */
+/* ------------------------------------------------------------------ */
+/* Material 默认暗色底偏灰（#1e2129），正文又是半透明灰，
+   与页眉页脚、代码块的亮度差很小，层次糊成一片。
+   这里把底色压深、正文改为更亮的实色，让各区域拉开距离。 */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #121821;
+  --md-default-bg-color--light: rgba(18, 24, 33, 0.54);
+  --md-default-bg-color--lighter: rgba(18, 24, 33, 0.26);
+  --md-default-bg-color--lightest: rgba(18, 24, 33, 0.07);
+
+  --md-default-fg-color: #e3e9f2;
+  --md-default-fg-color--light: #a6b3c4;
+  --md-default-fg-color--lighter: #71809a;
+  --md-default-fg-color--lightest: rgba(227, 233, 242, 0.12);
+}
+
+/* ------------------------------------------------------------------ */
+/* 加粗文本：醒目但不喧宾夺主                                           */
+/* ------------------------------------------------------------------ */
+:root,
+[data-md-color-scheme="default"] {
+  --md-strong-color: #3468a8;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-strong-color: #8ec8ee;
+}
+
+.md-typeset strong,
+.md-typeset b {
+  color: var(--md-strong-color);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ */
+/* 引用块                                                              */
+/* ------------------------------------------------------------------ */
+:root,
+[data-md-color-scheme="default"] {
+  --md-blockquote-border-color: #2b96ee !important;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-blockquote-border-color: #4a8bc2 !important;
+}
+
+.md-typeset blockquote {
+  border-left-color: var(--md-blockquote-border-color) !important;
+}

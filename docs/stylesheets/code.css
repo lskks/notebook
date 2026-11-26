@@ -1,0 +1,45 @@
+/* ============================================================================
+   代码层：代码块外观（语法配色见 code-theme.css）
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 代码块边框、圆角与字号                                              */
+/* ------------------------------------------------------------------ */
+.md-typeset pre>code {
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  font-size: 15px;
+}
+
+/* 代码字体 */
+.md-typeset code,
+.md-typeset pre,
+.highlight code {
+  font-family: var(--md-code-font-family) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 复制按钮                                                            */
+/* ------------------------------------------------------------------ */
+.md-clipboard {
+  color: var(--md-code-hl-comment-color);
+}
+
+.md-clipboard:hover {
+  color: var(--md-code-hl-keyword-color);
+}
+
+/* ------------------------------------------------------------------ */
+/* 字体连字（JetBrains Mono ligatures）                                */
+/* ------------------------------------------------------------------ */
+/* JetBrains Mono 通过 calt/liga 特性提供 := -> => != >= <= 等连字。
+   Firefox 等浏览器默认关闭 calt，需要显式开启。 */
+.md-typeset code,
+.md-typeset pre,
+.md-typeset kbd,
+.md-typeset samp,
+.highlight code,
+.highlight pre {
+  font-variant-ligatures: contextual common-ligatures;
+  font-feature-settings: "calt" 1, "liga" 1;
+}

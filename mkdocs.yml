@@ -1,0 +1,222 @@
+# ----------------------------------------------------------------------------
+# Site metadata
+# ----------------------------------------------------------------------------
+site_name: ljhkss's Notebook
+site_url: https://www.ljhkss.top/
+site_description: ljhkss 的个人学习笔记站,整理计算机科学核心知识和数学的基础理论,包含定理推导、例题解析与代码示例
+site_author: ljhkss
+copyright: "Copyright &copy; 2026 ljhkss"
+
+# The public URL of the repository. Required for the "view source" and
+# "edit this page" buttons (see content.action.* features below).
+repo_url: https://github.com/lskks/notebook
+repo_name: lskks/notebook
+edit_uri: edit/master/docs/
+
+# ----------------------------------------------------------------------------
+# Navigation
+# ----------------------------------------------------------------------------
+nav:
+  - Home: index.md
+  - Mathematics:
+      - mathematics/index.md
+      - Discrete Mathematics:
+          - mathematics/discretemath/index.md
+          - mathematics/discretemath/1.md
+          - mathematics/discretemath/2.md
+          - mathematics/discretemath/3.md
+          - mathematics/discretemath/5.md
+      - Probability:
+          - mathematics/probability/index.md
+          - mathematics/probability/1.md
+          - mathematics/probability/2.md
+          - mathematics/probability/3.md
+          - mathematics/probability/4.md
+          - mathematics/probability/5.md
+          - mathematics/probability/6.md
+          - mathematics/probability/7.md
+          - mathematics/probability/8.md
+  - Computer Science:
+      - cs/index.md
+      - Computer Organization:
+          - cs/co/index.md
+          - cs/co/4.md
+          - cs/co/5.md
+          - cs/co/6.md
+      - CSAPP:
+          - cs/csapp/2.md
+          - cs/csapp/3.md
+      - Data Structure:
+          - cs/ds/index.md
+          - cs/ds/2.md
+          - cs/ds/3.md
+          - cs/ds/4.md
+      - Operating System:
+          - cs/os/index.md
+          - cs/os/1.md
+          - cs/os/2.md
+          - cs/os/3.md
+          - cs/os/4.md
+          - cs/os/5.md
+          - cs/os/6.md
+          - cs/os/7.md
+          - cs/os/8.md
+  - C++:
+      - cpp/index.md
+      - Move Semantics:
+          - cpp/ms/index.md
+          - cpp/ms/1.md
+  - Tools:
+      - tools/index.md
+
+# ----------------------------------------------------------------------------
+# Extra assets
+# ----------------------------------------------------------------------------
+extra_css:
+  - https://unpkg.com/katex@0/dist/katex.min.css
+  - stylesheets/base.css
+  - stylesheets/layout.css
+  - stylesheets/content.css
+  - stylesheets/code.css
+  - stylesheets/code-theme.css
+  - stylesheets/admonitions.css
+  - stylesheets/home.css
+  - https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/400.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/400-italic.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/700.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/index.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css
+
+extra_javascript:
+  - javascripts/homepage.js
+  - javascripts/image-optimizer.js
+  - https://unpkg.com/katex@0/dist/katex.min.js
+  - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
+  - javascripts/katex.js
+
+# ----------------------------------------------------------------------------
+# Theme
+# ----------------------------------------------------------------------------
+theme:
+  name: material
+  custom_dir: docs/overrides
+  favicon: images/favicon.webp
+  language: zh
+
+  # Fonts are self-hosted via jsDelivr (see extra_css) instead of Google Fonts
+  font: false
+
+  features:
+    # Announcement bar can be dismissed
+    - announce.dismiss
+
+    # Edit / view source buttons
+    - content.action.edit
+    - content.action.view
+
+    # Code annotations, copy and selection buttons
+    - content.code.annotate
+    - content.code.copy
+    - content.code.select
+
+    # Footnote and content tooltips
+    - content.footnote.tooltips
+    - content.tooltips
+
+    # Footer navigation
+    - navigation.footer
+
+    # Section index pages
+    - navigation.indexes
+
+    # Instant navigation and link prefetching
+    - navigation.instant
+    - navigation.instant.prefetch
+
+    # Breadcrumb path above page title
+    - navigation.path
+
+    # Top-level sections as tabs
+    - navigation.tabs
+
+    # Back-to-top button
+    - navigation.top
+
+    # Anchor tracking
+    - navigation.tracking
+
+    # Search highlighting
+    - search.highlight
+
+    # Table of contents follows the active anchor
+    - toc.follow
+
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+# ----------------------------------------------------------------------------
+# Extra
+# ----------------------------------------------------------------------------
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/lskks/notebook
+
+# ----------------------------------------------------------------------------
+# Plugins
+# ----------------------------------------------------------------------------
+plugins:
+  - search
+  - include-markdown
+  - git-revision-date-localized:
+      enable_creation_date: true
+      enable_git_follow: false
+      type: date
+      locale: zh
+      timezone: Asia/Shanghai
+      fallback_to_build_date: true
+      exclude:
+        - index.md
+  - glightbox:
+      touchNavigation: true
+      loop: false
+      effect: zoom
+      slide_effect: slide
+      zoomable: true
+      draggable: true
+      background: var(--md-default-bg-color)
+      shadow: true
+
+# ----------------------------------------------------------------------------
+# Markdown extensions
+# ----------------------------------------------------------------------------
+markdown_extensions:
+  - admonition
+  # 悬浮预览：只给正文中的链接加 data-preview，index 页面不启用
+  - material.extensions.preview:
+      configurations:
+        - sources:
+            exclude:
+              - index.md
+              - "*/index.md"
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.blocks.caption
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true

@@ -1,0 +1,117 @@
+/* ============================================================================
+   提示块（admonition）
+   - 通用：字号跟随正文、无标题时的左侧色条形态
+   - code 类型：用于展示代码的灰底卡片
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 通用：字号与正文一致（主题默认会缩小到 0.64rem）                     */
+/* ------------------------------------------------------------------ */
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.8rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* 无标题 admonition：左侧色条 + 类型淡背景                            */
+/* ------------------------------------------------------------------ */
+/* 标题为空时不会生成标题栏，默认只剩一个空心描边框，观感突兀。
+   这里改为左侧色条 + 淡色底的提示块，并补齐上下内边距。 */
+.md-typeset .admonition:not(:has(> .admonition-title)) {
+  padding: 0.75rem 1rem;
+  border-width: 0 0 0 0.2rem;
+  border-radius: 0 0.2rem 0.2rem 0;
+  background-color: var(--md-default-fg-color--lightest);
+  box-shadow: none;
+}
+
+.md-typeset .admonition:not(:has(> .admonition-title)) > :first-child {
+  margin-top: 0;
+}
+
+.md-typeset .admonition:not(:has(> .admonition-title)) > :last-child {
+  margin-bottom: 0;
+}
+
+/* 按提示类型给一层很淡的语义色背景 */
+.md-typeset .admonition.note:not(:has(> .admonition-title)) {
+  background-color: rgba(68, 138, 255, 0.07);
+}
+
+.md-typeset .admonition.info:not(:has(> .admonition-title)) {
+  background-color: rgba(0, 184, 212, 0.07);
+}
+
+.md-typeset .admonition.tip:not(:has(> .admonition-title)) {
+  background-color: rgba(0, 191, 165, 0.07);
+}
+
+.md-typeset .admonition.question:not(:has(> .admonition-title)) {
+  background-color: rgba(100, 221, 23, 0.07);
+}
+
+.md-typeset .admonition.danger:not(:has(> .admonition-title)) {
+  background-color: rgba(255, 23, 68, 0.07);
+}
+
+/* ================================================================== */
+/* code 类型：灰色卡片，用于展示代码                                    */
+/* ================================================================== */
+/* 用法：                                                              */
+/*   !!! code "示例：快速排序"                                         */
+/*       ```cpp                                                        */
+/*       void quick_sort(...);                                         */
+/*       ```                                                           */
+/* 省略标题即为无标题形态。                                            */
+
+/* 卡片配色与图标 */
+:root,
+[data-md-color-scheme="default"] {
+  /* 双尖括号代码图标（Material code-tags） */
+  --md-admonition-icon--code: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M14.6 16.6 19.2 12 14.6 7.4 16 6l6 6-6 6-1.4-1.4M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4Z'/></svg>");
+  --md-code-admonition-bg: #f5f6f8;
+  --md-code-admonition-header-bg: #e9edf1;
+  --md-code-admonition-border: #d5dbe2;
+  --md-code-admonition-header-fg: #3c4652;
+  --md-code-admonition-icon-color: #5b6673;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-code-admonition-bg: #22262d;
+  --md-code-admonition-header-bg: #2c3138;
+  --md-code-admonition-border: #3a4149;
+  --md-code-admonition-header-fg: #c6ced8;
+  --md-code-admonition-icon-color: #9aa6b3;
+}
+
+/* 卡片主体 */
+.md-typeset .admonition.code,
+.md-typeset details.code {
+  border-color: var(--md-code-admonition-border);
+  background-color: var(--md-code-admonition-bg);
+}
+
+/* 标题栏 */
+.md-typeset .code > .admonition-title,
+.md-typeset .code > summary {
+  color: var(--md-code-admonition-header-fg);
+  background-color: var(--md-code-admonition-header-bg);
+  border-bottom: 1px solid var(--md-code-admonition-border);
+}
+
+/* 标题栏图标 */
+.md-typeset .code > .admonition-title::before,
+.md-typeset .code > summary::before {
+  background-color: var(--md-code-admonition-icon-color);
+  -webkit-mask-image: var(--md-admonition-icon--code);
+          mask-image: var(--md-admonition-icon--code);
+}
+
+/* 无标题时同样保持卡片外观，不使用左侧色条形态 */
+.md-typeset .admonition.code:not(:has(> .admonition-title)) {
+  padding: 0.5rem 0.6rem;
+  border-width: 1px;
+  border-radius: 0.2rem;
+  background-color: var(--md-code-admonition-bg);
+  box-shadow: var(--md-shadow-z1);
+}

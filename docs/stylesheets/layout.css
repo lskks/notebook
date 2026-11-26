@@ -1,0 +1,144 @@
+/* ============================================================================
+   框架层：页眉页脚、返回顶部按钮、侧边栏导航与右侧目录
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 顶部与底部统一配色                                                  */
+/* ------------------------------------------------------------------ */
+/* 页眉、标签栏、页脚共用同一组颜色变量 */
+[data-md-color-scheme="default"] {
+  --site-bar-bg: #e7f0f9;
+  --site-bar-border: #d3e3f3;
+  --site-bar-fg: #1f3d5a;
+}
+
+[data-md-color-scheme="slate"] {
+  --site-bar-bg: #1b2836;
+  --site-bar-border: #2a3b4f;
+  --site-bar-fg: #ffffff;
+}
+
+/* 顶部：页眉与标签栏（覆盖主题主色，文字改为与页脚同色） */
+[data-md-color-scheme="default"] .md-header,
+[data-md-color-scheme="default"] .md-tabs {
+  --md-primary-fg-color: var(--site-bar-bg);
+  --md-primary-fg-color--light: #eef5fb;
+  --md-primary-fg-color--dark: var(--site-bar-border);
+  --md-primary-bg-color: var(--site-bar-fg);
+  --md-primary-bg-color--light: #35597a;
+  color: var(--site-bar-fg);
+  background-color: var(--site-bar-bg);
+}
+
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+  --md-primary-fg-color: var(--site-bar-bg);
+  --md-primary-fg-color--light: #22303f;
+  --md-primary-fg-color--dark: #16212c;
+  color: var(--site-bar-fg);
+  background-color: var(--site-bar-bg);
+}
+
+/* 浅色页眉里的搜索框改成半透明白底，避免深色药丸压在浅蓝上 */
+[data-md-color-scheme="default"] .md-header .md-search__form {
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+[data-md-color-scheme="default"] .md-header .md-search__form:hover {
+  background-color: #ffffff;
+}
+
+/* 移动端抽屉标题与仓库链接不在 .md-header 内，单独对齐 */
+[data-md-color-scheme="default"] .md-nav--primary .md-nav__title[for="__drawer"] {
+  color: var(--site-bar-fg);
+  background-color: var(--site-bar-bg);
+}
+
+[data-md-color-scheme="default"] .md-nav__source {
+  color: var(--site-bar-fg);
+  background-color: var(--site-bar-border);
+}
+
+[data-md-color-scheme="slate"] .md-nav--primary .md-nav__title[for="__drawer"] {
+  background-color: var(--site-bar-bg);
+}
+
+[data-md-color-scheme="slate"] .md-nav__source {
+  background-color: #16212c;
+}
+
+/* 底部：页脚（上一页/下一页 + 版权条） */
+[data-md-color-scheme="default"] .md-footer,
+[data-md-color-scheme="default"] .md-footer-meta {
+  background-color: var(--site-bar-bg);
+}
+
+/* 浅色页脚改用深色文字，避免浅蓝底上的白色文字看不清 */
+[data-md-color-scheme="default"] {
+  --md-footer-fg-color: var(--site-bar-fg);
+  --md-footer-fg-color--light: #35597a;
+  --md-footer-fg-color--lighter: #4a6b88;
+}
+
+[data-md-color-scheme="default"] .md-footer-meta {
+  border-top: 1px solid var(--site-bar-border);
+}
+
+[data-md-color-scheme="slate"] .md-footer,
+[data-md-color-scheme="slate"] .md-footer-meta {
+  background-color: var(--site-bar-bg);
+}
+
+[data-md-color-scheme="slate"] .md-footer-meta {
+  border-top: 1px solid var(--site-bar-border);
+}
+
+/* ------------------------------------------------------------------ */
+/* 返回顶部按钮                                                        */
+/* ------------------------------------------------------------------ */
+button.md-top {
+  font-family: var(--md-text-font-family);
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* ------------------------------------------------------------------ */
+/* 侧边栏分组：文字与展开箭头合并为一整个色块                           */
+/* ------------------------------------------------------------------ */
+/* 激活的分组中，链接与箭头按钮之间去掉间隙，外侧圆角保留、内侧直角 */
+.md-nav__container {
+  gap: 0;
+}
+
+.md-nav__container > a.md-nav__link {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.md-nav__container > label.md-nav__link {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-right: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* 右侧目录：默认折叠，滚动到对应章节才展开                             */
+/* ------------------------------------------------------------------ */
+/* 主题模板的 TOC 子列表没有折叠机制，子节会全部展开。
+   这里把嵌套的子目录默认收起，只有当其中包含当前活动锚点
+   （.md-nav__link--active，由主题 JS 随滚动添加）时才展开。 */
+.md-nav--secondary .md-nav__item > .md-nav {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.md-nav--secondary .md-nav__item > .md-nav > .md-nav__list {
+  min-height: 0;
+}
+
+/* 祖先链命中活动锚点时展开对应层级 */
+.md-nav--secondary .md-nav__item:has(.md-nav__link--active) > .md-nav {
+  grid-template-rows: 1fr;
+}

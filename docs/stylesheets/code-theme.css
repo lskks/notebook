@@ -30,7 +30,7 @@
   --md-code-hl-string-color: #50a14f;
   --md-code-hl-variable-color: #c18401;
 
-  /* 主题未定义此变量,但 extra.css 中 .kt 依赖它,这里补齐 */
+  /* 主题未定义此变量,但下方 .kt 规则依赖它,这里补齐 */
   --md-code-hl-type-color: #0184bc;
 }
 
@@ -59,6 +59,25 @@
   --md-code-hl-special-color: #e06c75;
   --md-code-hl-string-color: #98c379;
   --md-code-hl-variable-color: #e5c07b;
+}
+
+/* ------------------------------------------------------------------ */
+/* 关键字细分着色(覆盖 Pygments / Prism 两种标记)                        */
+/* ------------------------------------------------------------------ */
+/* 控制语句 if/else/for/while/return/break... */
+code .k,
+.highlight .k,
+.token.keyword {
+  color: var(--md-code-hl-keyword-color);
+}
+
+/* 类型关键字 int, float, void, string, etc. */
+code .kt,
+.highlight .kt,
+.token.class-name,
+.token.builtin,
+.token.type {
+  color: var(--md-code-hl-type-color);
 }
 
 /* ------------------------------------------------------------------ */
