@@ -628,6 +628,18 @@ wheels = [
 ]
 
 [[package]]
+name = "mkdocs-statistics-plugin"
+version = "0.1.5"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }
+dependencies = [
+    { name = "mkdocs" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/c8/57/d5481e9bd6e522d912eab52e0d3f58ea0c1035ed9b3855c7bc19d85de61e/mkdocs_statistics_plugin-0.1.5.tar.gz", hash = "sha256:59c5d268f59c3a9aa1ff1b9a58a374a15862e86e1f008e50ad1a9bd4f2e8f189", size = 7777, upload-time = "2025-08-10T15:26:32.638Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/53/51/e90a0ac4da9600972d3ad47ba7df727e9eb94f3ec822834de9bbd5cb243d/mkdocs_statistics_plugin-0.1.5-py3-none-any.whl", hash = "sha256:99858452c083a5bd0cd51a064597abe2714d861853c130e1492d8778450efb7a", size = 8113, upload-time = "2025-08-10T15:26:31.516Z" },
+]
+
+[[package]]
 name = "numpy"
 version = "2.5.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }
@@ -1035,6 +1047,7 @@ dependencies = [
     { name = "mkdocs-glightbox" },
     { name = "mkdocs-include-markdown-plugin" },
     { name = "mkdocs-material" },
+    { name = "mkdocs-statistics-plugin" },
     { name = "plt" },
     { name = "pymdown-extensions" },
 ]
@@ -1046,6 +1059,7 @@ requires-dist = [
     { name = "mkdocs-glightbox", specifier = ">=0.5.3" },
     { name = "mkdocs-include-markdown-plugin", specifier = ">=7.0" },
     { name = "mkdocs-material", specifier = ">=9.6" },
+    { name = "mkdocs-statistics-plugin", specifier = ">=0.1.5" },
     { name = "plt", specifier = ">=0.2.0" },
     { name = "pymdown-extensions", specifier = ">=10.13" },
 ]

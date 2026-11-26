@@ -70,6 +70,13 @@ nav:
       - tools/index.md
 
 # ----------------------------------------------------------------------------
+# Excluded from build
+# ----------------------------------------------------------------------------
+# 单页统计模板只供插件读取，不输出到站点
+exclude_docs: |
+  templates/
+
+# ----------------------------------------------------------------------------
 # Extra assets
 # ----------------------------------------------------------------------------
 extra_css:
@@ -155,11 +162,11 @@ theme:
   palette:
     - scheme: default
       toggle:
-        icon: material/brightness-7
+        icon: lucide/sun
         name: Switch to dark mode
     - scheme: slate
       toggle:
-        icon: material/brightness-4
+        icon: lucide/moon
         name: Switch to light mode
 
 # ----------------------------------------------------------------------------
@@ -176,6 +183,17 @@ extra:
 plugins:
   - search
   - include-markdown
+  # 字数统计：放在 include-markdown 之后，统计的是展开后的正文
+  - statistics:
+      # 单页统计模板（相对 docs）
+      page_template: templates/page_statistics.html
+      # 目录页不显示统计（兼容 Windows 下的反斜杠路径）
+      exclude_path: '(?:.*[\\/])?index\.md$'
+      words_per_minute: 300
+      codelines_per_minute: 80
+      ignore_languages:
+        - mermaid
+        - math
   - git-revision-date-localized:
       enable_creation_date: true
       enable_git_follow: false

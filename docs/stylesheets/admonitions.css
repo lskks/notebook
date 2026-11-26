@@ -1,17 +1,40 @@
 /* ============================================================================
-   提示块（admonition）
-   - 通用：字号跟随正文、无标题时的左侧色条形态
-   - code 类型：用于展示代码的灰底卡片
+   code 提示块（admonition）
+   用于在正文中嵌入代码，写法同 Material 官方自定义提示块：
+   图标变量定义在 :root，图标由 mask-image 着色；边框、标题底色、图标色
+   共用一组灰色变量，亮/暗配色自动适配。
+   用法：
+     !!! code "示例：快速排序"
+
+         ```cpp
+         void quick_sort(...);
+         ```
    ========================================================================== */
 
-/* ------------------------------------------------------------------ */
-/* 通用：字号与正文一致（主题默认会缩小到 0.64rem）                     */
-/* ------------------------------------------------------------------ */
-.md-typeset .admonition,
-.md-typeset details {
-  font-size: 0.8rem;
+:root {
+  /* 双尖括号 code 图标 */
+  --md-admonition-icon--code: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.6 16.6 19.2 12 14.6 7.4 16 6l6 6-6 6-1.4-1.4M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4Z"/></svg>');
+  /* 灰色基色，写成 rgb 分量便于叠加透明度 */
+  --md-code-admonition-color: 96, 125, 139;
 }
 
+.md-typeset .admonition.code,
+.md-typeset details.code {
+  border-color: rgba(var(--md-code-admonition-color), 0.55);
+  background-color: rgba(var(--md-code-admonition-color), 0.06);
+}
+
+.md-typeset .code > .admonition-title,
+.md-typeset .code > summary {
+  background-color: rgba(var(--md-code-admonition-color), 0.14);
+}
+
+.md-typeset .code > .admonition-title::before,
+.md-typeset .code > summary::before {
+  background-color: rgba(var(--md-code-admonition-color), 1);
+  -webkit-mask-image: var(--md-admonition-icon--code);
+          mask-image: var(--md-admonition-icon--code);
+}
 /* ------------------------------------------------------------------ */
 /* 无标题 admonition：左侧色条 + 类型淡背景                            */
 /* ------------------------------------------------------------------ */
@@ -52,66 +75,4 @@
 
 .md-typeset .admonition.danger:not(:has(> .admonition-title)) {
   background-color: rgba(255, 23, 68, 0.07);
-}
-
-/* ================================================================== */
-/* code 类型：灰色卡片，用于展示代码                                    */
-/* ================================================================== */
-/* 用法：                                                              */
-/*   !!! code "示例：快速排序"                                         */
-/*       ```cpp                                                        */
-/*       void quick_sort(...);                                         */
-/*       ```                                                           */
-/* 省略标题即为无标题形态。                                            */
-
-/* 卡片配色与图标 */
-:root,
-[data-md-color-scheme="default"] {
-  /* 双尖括号代码图标（Material code-tags） */
-  --md-admonition-icon--code: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M14.6 16.6 19.2 12 14.6 7.4 16 6l6 6-6 6-1.4-1.4M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4Z'/></svg>");
-  --md-code-admonition-bg: #f5f6f8;
-  --md-code-admonition-header-bg: #e9edf1;
-  --md-code-admonition-border: #d5dbe2;
-  --md-code-admonition-header-fg: #3c4652;
-  --md-code-admonition-icon-color: #5b6673;
-}
-
-[data-md-color-scheme="slate"] {
-  --md-code-admonition-bg: #22262d;
-  --md-code-admonition-header-bg: #2c3138;
-  --md-code-admonition-border: #3a4149;
-  --md-code-admonition-header-fg: #c6ced8;
-  --md-code-admonition-icon-color: #9aa6b3;
-}
-
-/* 卡片主体 */
-.md-typeset .admonition.code,
-.md-typeset details.code {
-  border-color: var(--md-code-admonition-border);
-  background-color: var(--md-code-admonition-bg);
-}
-
-/* 标题栏 */
-.md-typeset .code > .admonition-title,
-.md-typeset .code > summary {
-  color: var(--md-code-admonition-header-fg);
-  background-color: var(--md-code-admonition-header-bg);
-  border-bottom: 1px solid var(--md-code-admonition-border);
-}
-
-/* 标题栏图标 */
-.md-typeset .code > .admonition-title::before,
-.md-typeset .code > summary::before {
-  background-color: var(--md-code-admonition-icon-color);
-  -webkit-mask-image: var(--md-admonition-icon--code);
-          mask-image: var(--md-admonition-icon--code);
-}
-
-/* 无标题时同样保持卡片外观，不使用左侧色条形态 */
-.md-typeset .admonition.code:not(:has(> .admonition-title)) {
-  padding: 0.5rem 0.6rem;
-  border-width: 1px;
-  border-radius: 0.2rem;
-  background-color: var(--md-code-admonition-bg);
-  box-shadow: var(--md-shadow-z1);
 }

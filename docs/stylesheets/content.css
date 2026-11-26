@@ -193,3 +193,20 @@ img.error::before {
     padding-right: 0.5rem;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* 单页字数统计（mkdocs-statistics-plugin 插入在标题下方的一行）         */
+/* ------------------------------------------------------------------ */
+.md-typeset .page-statistics {
+  /* 上移贴近标题（抵消 h1 默认的大下边距），下方只留一点呼吸空间 */
+  margin: -1.2rem 0 0.8rem;
+  font-size: 0.65rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  letter-spacing: 0.02em;
+}
+
+/* 统计行后面紧跟标题时，标题默认的 1.6em 上边距会撑出大片空白，收掉 */
+.md-typeset .page-statistics + :is(h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}

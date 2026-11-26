@@ -67,6 +67,19 @@
   background-color: #16212c;
 }
 
+/* ------------------------------------------------------------------ */
+/* 主题切换按钮：Lucide sun-moon 描边图标                              */
+/* ------------------------------------------------------------------ */
+/* 主题默认给 .md-icon svg 设置了 fill: currentcolor，
+   Lucide 是描边图标，需要改回描边，否则会被填充成实心色块 */
+.md-header__option .md-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* 底部：页脚（上一页/下一页 + 版权条） */
 [data-md-color-scheme="default"] .md-footer,
 [data-md-color-scheme="default"] .md-footer-meta {
