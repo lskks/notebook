@@ -61,6 +61,8 @@ nav:
           - cs/os/6.md
           - cs/os/7.md
           - cs/os/8.md
+          - cs/os/9.md
+          - cs/os/10.md
   - C++:
       - cpp/index.md
       - Move Semantics:
@@ -89,9 +91,12 @@ extra_css:
   - stylesheets/admonitions.css
   - stylesheets/home.css
   - https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css
-  - https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/400.css
-  - https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/400-italic.css
-  - https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/700.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/300.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/400.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/400-italic.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/500.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/600.css
+  - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/700.css
   - https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/index.css
   - https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css
 

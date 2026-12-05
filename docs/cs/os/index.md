@@ -26,6 +26,12 @@ tags:
         - [x] [Synchronization](7.md)
         - [x] [Pitfalls and Events](8.md)
 	- **Persistence**
-		- [] [Device]()
+		- [x] [Device](9.md)
+		- [x] [File System](10.md)
+        - [ ] [Crash Consistency]()
+        - [ ] [Distribution System]()
 
 !!! note "相关资源"
+    - [Mit 6.1810]()
+    - [Xv6-riscv]()
+    - [Operating Systems: Three Easy Pieces]()
