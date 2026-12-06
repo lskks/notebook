@@ -9,8 +9,8 @@ tags:
 我使用的教材是Joseph K. Blitzstein和Jessica Hwang的*Introduction to Probability second edition*
 
 <figure markdown="span">
-  ![TextBook Cover](images/cover.webp){ width="300" }
-  <figcaption></figcaption>
+  ![TextBook Cover](images/cover.webp){ width="250px" }
+  <figcaption>Introduction to Probability</figcaption>
 </figure>
 
 

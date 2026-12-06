@@ -53,6 +53,7 @@ nav:
           - cs/ds/4.md
       - Operating System:
           - cs/os/index.md
+          - cs/os/0.md
           - cs/os/1.md
           - cs/os/2.md
           - cs/os/3.md
@@ -63,6 +64,7 @@ nav:
           - cs/os/8.md
           - cs/os/9.md
           - cs/os/10.md
+          - cs/os/11.md
   - C++:
       - cpp/index.md
       - Move Semantics:

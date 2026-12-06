@@ -79,10 +79,10 @@
 /* ------------------------------------------------------------------ */
 /* 加粗文本：醒目但不喧宾夺主                                           */
 /* ------------------------------------------------------------------ */
-:root,
-[data-md-color-scheme="default"] {
+/* :root, */
+/* [data-md-color-scheme="default"] {
   --md-strong-color: #3468a8;
-}
+} */
 
 [data-md-color-scheme="slate"] {
   --md-strong-color: #8ec8ee;
