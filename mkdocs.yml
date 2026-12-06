@@ -93,7 +93,6 @@ extra_css:
   - stylesheets/code-theme.css
   - stylesheets/admonitions.css
   - stylesheets/home.css
-  - https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css
   - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/300.css
   - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/400.css
   - https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/400-italic.css
