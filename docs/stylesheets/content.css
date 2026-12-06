@@ -1,0 +1,212 @@
+/* ============================================================================
+   内容层：正文链接、图片、表格与数学公式
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 正文链接：常态淡色细下划线；悬停实色下划线 + 柔光高亮（记号笔效果）   */
+/* ------------------------------------------------------------------ */
+.md-typeset a:not(.headerlink):not(:has(img)) {
+  color: #2f6db5;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(74, 144, 217, 0.45);
+  border-radius: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.md-typeset a:not(.headerlink):not(:has(img)):hover {
+  color: #1d5a9e;
+  text-decoration-color: #1d5a9e;
+  background-color: rgba(74, 144, 217, 0.12);
+}
+
+[data-md-color-scheme="slate"] .md-typeset a:not(.headerlink):not(:has(img)) {
+  color: #7fc4f0;
+  text-decoration-color: rgba(127, 196, 240, 0.4);
+}
+
+[data-md-color-scheme="slate"] .md-typeset a:not(.headerlink):not(:has(img)):hover {
+  color: #a5d8f5;
+  text-decoration-color: #a5d8f5;
+  background-color: rgba(127, 196, 240, 0.14);
+}
+
+/* ------------------------------------------------------------------ */
+/* 图片：尺寸、圆角、阴影与居中                                        */
+/* ------------------------------------------------------------------ */
+.md-typeset img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-typeset img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 图片懒加载占位符 */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+img[loading="lazy"].loaded,
+img[loading="lazy"].is-loaded {
+  opacity: 1;
+}
+
+/* 图片容器居中（适用于带标题的图片） */
+.md-typeset figure {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* 确保图片的父容器也居中 */
+.md-typeset p:has(img) {
+  text-align: center;
+}
+
+/* 图片链接不带边框（favicon 等小图标） */
+.md-typeset :link>img,
+.md-typeset :visited>img {
+  border: none;
+}
+
+/* 图片加载失败时的占位样式 */
+img.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--md-default-bg-color--lighter);
+  color: var(--md-default-fg-color--lighter);
+  min-height: 200px;
+}
+
+img.error::before {
+  content: "图片加载失败";
+  font-size: 14px;
+}
+
+/* 响应式图片断点 */
+@media screen and (max-width: 480px) {
+  .md-typeset img {
+    max-width: 100%;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .md-typeset img {
+    max-width: 90%;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .md-typeset img {
+    max-width: 85%;
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .md-typeset img {
+    max-width: 80%;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 表格居中                                                            */
+/* ------------------------------------------------------------------ */
+.md-typeset .md-typeset__table {
+  display: inline-block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: auto !important;
+}
+
+.md-typeset .md-typeset__scrollwrap {
+  text-align: center !important;
+}
+
+.md-typeset .md-typeset__table table {
+  display: inline-table !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: auto !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 数学公式：超出宽度时横向滚动，不破坏布局                             */
+/* ------------------------------------------------------------------ */
+.md-typeset .arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  margin: 0.5em 0;
+}
+
+.md-typeset .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  margin: 1em 0;
+}
+
+/* 隐藏滚动条 - WebKit (Chrome/Edge/Safari) */
+.md-typeset .arithmatex::-webkit-scrollbar,
+.md-typeset .katex-display::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Firefox */
+.md-typeset .arithmatex,
+.md-typeset .katex-display {
+  scrollbar-width: none;
+}
+
+/* 行内公式不换行但允许滚动 */
+.md-typeset .katex {
+  white-space: nowrap;
+}
+
+/* 确保公式内容不撑破容器 */
+.md-typeset .katex * {
+  max-width: none;
+}
+
+/* 小屏幕优化 */
+@media screen and (max-width: 768px) {
+  .md-typeset .katex-display {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 单页字数统计（mkdocs-statistics-plugin 插入在标题下方的一行）         */
+/* ------------------------------------------------------------------ */
+.md-typeset .page-statistics {
+  /* 上移贴近标题（抵消 h1 默认的大下边距），下方只留一点呼吸空间 */
+  margin: -1.2rem 0 0.8rem;
+  font-size: 0.65rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  letter-spacing: 0.02em;
+}
+
+/* 统计行后面紧跟标题时，标题默认的 1.6em 上边距会撑出大片空白，收掉 */
+.md-typeset .page-statistics + :is(h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}

@@ -2,10 +2,11 @@
   command = """
     curl -LsSf https://astral.sh/uv/install.sh | sh
     export PATH="$HOME/.cargo/bin:$PATH"
+    git fetch --unshallow 2>/dev/null || true
     uv sync
     uv run python generate_git_dates.py
     uv run python build_homepage.py
-    uv run zensical build
+    uv run mkdocs build
     uv run python add_sitemap_lastmod.py
   """
   publish = "site"
